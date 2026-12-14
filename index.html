@@ -7,198 +7,203 @@
   <meta name="description" content="Een gratis oefensessie van een uur om met een open blik naar je eigen gedachten te kijken, met The Work van Byron Katie.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #fbf6ee;
-      --sand: #f3e7d3;
-      --ink: #3b3330;
-      --soft-ink: #5d524c;
-      --terracotta: #c8674a;
-      --sage: #b9cdb4;
-      --sky: #bfd5de;
-      --blush: #f2cfc0;
-      --radius-hand: 255px 18px 225px 18px / 18px 225px 18px 255px;
-      --radius-hand-2: 18px 225px 18px 255px / 255px 18px 225px 18px;
+      --ink: #1c2b29;
+      --muted: #55655f;
+      --forest: #234a45;
+      --forest-dark: #152f2b;
+      --sage: #e5ece7;
+      --cream: #f8f6f1;
+      --white: #ffffff;
+      --gold: #b9803f;
+      --gold-text: #8a5a22;
+      --line: #dbe2dc;
+      --shadow: 0 18px 40px -22px rgba(21, 47, 43, .45);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Nunito", system-ui, sans-serif;
-      font-size: 1.125rem;
-      line-height: 1.7;
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
     img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
-
     h1, h2, h3 {
-      font-family: "Caveat", cursive;
-      font-weight: 700;
-      line-height: 1.1;
-      margin: 0 0 .5em;
-      color: var(--ink);
+      font-family: "Fraunces", Georgia, serif; font-weight: 500; line-height: 1.15;
+      letter-spacing: -.01em; margin: 0 0 .6em; color: var(--forest-dark);
     }
-    h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
-    h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
-    h3 { font-size: 1.9rem; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); }
+    h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+    h3 { font-size: 1.3rem; }
     p { margin: 0 0 1em; }
 
-    .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
-    section { padding: clamp(3rem, 8vw, 5.5rem) 0; }
-
-    .skip {
-      position: absolute; left: -999px; top: 0;
-      background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 50;
+    .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+    section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .eyebrow {
+      display: inline-block; font-size: .82rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold-text); margin-bottom: 1rem;
     }
-    .skip:focus { left: 0; }
+    .section-head { max-width: 40rem; margin-bottom: 2.5rem; }
+    .section-head p { color: var(--muted); font-size: 1.1rem; }
 
-    /* Handgetekende lijn */
-    .wobble { display: block; width: 240px; height: 14px; color: var(--terracotta); margin: .4rem 0 1.4rem; }
-    .center .wobble { margin-inline: auto; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--forest-dark); color: #fff; padding: .6rem 1rem; z-index: 60; }
+    .skip:focus { left: 0; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* Knoppen */
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600; font-size: 1rem;
+      padding: .9rem 1.7rem; border-radius: 999px; border: 2px solid transparent;
+      transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-primary { background: var(--forest); color: #fff; box-shadow: var(--shadow); }
+    .btn-primary:hover { background: var(--forest-dark); transform: translateY(-2px); }
+    .btn-ghost { border-color: var(--forest); color: var(--forest); }
+    .btn-ghost:hover { background: var(--forest); color: #fff; }
+    .btn-light { background: var(--cream); color: var(--forest-dark); }
+    .btn-light:hover { background: #fff; transform: translateY(-2px); }
+    .btn-sm { padding: .55rem 1.2rem; font-size: .95rem; }
 
     /* Header */
     .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(251, 246, 238, .94);
-      backdrop-filter: blur(6px);
-      border-bottom: 2.5px solid var(--ink);
-      border-radius: 0 0 40px 12px / 0 0 10px 4px;
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 246, 241, .92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; padding: .6rem 0; }
-    .logo img { height: 56px; width: auto; }
-    .menu { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
-    .menu a {
-      font-family: "Caveat", cursive; font-size: 1.6rem; font-weight: 700;
-      text-decoration: none; padding: .1rem .3rem; position: relative;
-    }
-    .menu a::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-      background: var(--terracotta); border-radius: 50px;
-      transform: scaleX(0) rotate(-1.5deg); transform-origin: left; transition: transform .25s;
-    }
-    .menu a:hover::after, .menu a:focus-visible::after { transform: scaleX(1) rotate(-1.5deg); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; }
+    .logo img { height: 48px; width: auto; }
+    .menu { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    .menu a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .98rem; color: var(--ink); padding: .3rem 0; border-bottom: 2px solid transparent; }
+    .menu a:not(.btn):hover { border-color: var(--gold); }
     .menu-toggle {
-      display: none; background: none; border: 2.5px solid var(--ink);
-      border-radius: var(--radius-hand); font-family: "Caveat", cursive; font-size: 1.5rem;
-      font-weight: 700; padding: .2rem .9rem; cursor: pointer; color: var(--ink);
+      display: none; background: none; border: 1px solid var(--line); border-radius: 10px;
+      width: 44px; height: 44px; cursor: pointer; color: var(--forest-dark);
     }
-
-    /* Knop */
-    .btn {
-      display: inline-block; text-decoration: none;
-      font-family: "Caveat", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.2;
-      background: var(--terracotta); color: #fff;
-      padding: .7rem 1.8rem;
-      border: 2.5px solid var(--ink);
-      border-radius: var(--radius-hand);
-      box-shadow: 4px 5px 0 var(--ink);
-      transition: transform .15s, box-shadow .15s;
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+      display: block; width: 20px; height: 2px; background: currentColor; margin: auto; position: relative; content: "";
     }
-    .btn:hover, .btn:focus-visible { transform: translate(2px, 3px) rotate(-1deg); box-shadow: 2px 2px 0 var(--ink); }
+    .menu-toggle span::before { position: absolute; top: -6px; left: 0; }
+    .menu-toggle span::after { position: absolute; top: 6px; left: 0; }
 
     /* Hero */
-    .hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
-    .hero p.lead { font-size: 1.25rem; max-width: 36rem; margin-bottom: 1.8rem; }
-    .photo-frame {
-      position: relative; padding: 14px; background: var(--blush);
-      border: 2.5px solid var(--ink);
-      border-radius: 58% 42% 52% 48% / 48% 55% 45% 52%;
-      transform: rotate(2deg); overflow: hidden;
+    .hero { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 4.5rem); align-items: center; }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+    .portrait { position: relative; }
+    .portrait::before {
+      content: ""; position: absolute; inset: 18px -18px -18px 18px;
+      border: 2px solid var(--gold); border-radius: 28px; z-index: 0;
     }
-    .photo-frame img {
-      width: 100%; aspect-ratio: 1; object-fit: cover;
-      border-radius: 55% 45% 50% 50% / 50% 52% 48% 50%;
+    .portrait img {
+      position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+      border-radius: 28px; box-shadow: var(--shadow); background: var(--sage);
     }
+    .portrait-tag {
+      position: absolute; z-index: 2; left: -14px; bottom: 28px; background: #fff;
+      padding: .8rem 1.2rem; border-radius: 16px; box-shadow: var(--shadow);
+      font-size: .9rem; line-height: 1.35; max-width: 210px;
+    }
+    .portrait-tag strong { display: block; font-family: "Fraunces", serif; font-weight: 500; font-size: 1.05rem; color: var(--forest-dark); }
 
-    /* Waar kan The Work mee helpen */
-    .help { background: var(--sand); border-block: 2.5px solid var(--ink); }
-    .help-intro { max-width: 40rem; }
-    .help-list {
-      list-style: none; padding: 0; margin: 2.2rem 0 1.5rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem;
+    /* Vertrouwensbalk */
+    .facts { background: var(--forest-dark); color: #fff; padding: 1.6rem 0; }
+    .facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .facts li { display: flex; flex-direction: column; gap: .1rem; font-size: .95rem; color: #cfdcd7; }
+    .facts li strong { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.3rem; color: #fff; }
+
+    /* Waar kan The Work je mee helpen */
+    .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .help-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px;
+      padding: 1.8rem 1.6rem; transition: transform .2s, box-shadow .2s, border-color .2s;
     }
-    .help-list li {
-      display: flex; gap: .9rem; align-items: flex-start;
-      background: var(--paper); padding: 1.1rem 1.3rem;
-      border: 2.5px solid var(--ink); border-radius: var(--radius-hand);
-      box-shadow: 4px 5px 0 rgba(59, 51, 48, .85);
-      font-weight: 600; line-height: 1.45;
+    .help-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--gold); }
+    .icon {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--sage);
+      display: grid; place-items: center; margin-bottom: 1.1rem; color: var(--forest);
     }
-    .help-list li:nth-child(even) { border-radius: var(--radius-hand-2); transform: rotate(.8deg); }
-    .help-list li:nth-child(odd) { transform: rotate(-.8deg); }
-    .tick { flex: none; width: 32px; height: 28px; color: var(--terracotta); margin-top: .1rem; }
-    .small-note { font-size: .98rem; color: var(--soft-ink); font-style: italic; margin-top: 1.2rem; }
+    .icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .help-card h3 { font-size: 1.2rem; margin: 0; line-height: 1.35; }
+    .note { margin-top: 1.8rem; font-size: .95rem; color: var(--muted); }
 
     /* Video */
-    .video { position: relative; aspect-ratio: 16 / 9; max-width: 780px; margin-top: 1.5rem;
-      border: 2.5px solid var(--ink); border-radius: var(--radius-hand); overflow: hidden;
-      box-shadow: 6px 7px 0 var(--sage); background: #000; }
+    .video-section { background: var(--sage); }
+    .video-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
     .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
     /* Over Saskia */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-    blockquote {
-      margin: 0; padding: 1.8rem 2rem; background: var(--sky);
-      border: 2.5px solid var(--ink); border-radius: 48% 52% 44% 56% / 22% 24% 26% 20%;
-      font-family: "Caveat", cursive; font-size: 1.8rem; line-height: 1.3; font-weight: 500;
-      transform: rotate(-1.5deg);
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .quote {
+      position: relative; margin: 0; padding: 2.4rem 2.2rem 2.2rem; background: var(--forest); color: #fff;
+      border-radius: 24px; font-family: "Fraunces", serif; font-size: 1.45rem; line-height: 1.45; font-weight: 400;
+      box-shadow: var(--shadow);
     }
+    .quote::before {
+      content: "“"; position: absolute; top: -.1em; left: 1.4rem; font-size: 6rem; line-height: 1;
+      color: var(--gold); font-family: "Fraunces", serif;
+    }
+    .quote span { display: block; padding-top: 1.4rem; }
+
+    /* Stappen */
+    .steps-section { background: var(--white); border-block: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-top: 3.4rem; }
+    .steps li::before {
+      content: counter(step); position: absolute; top: 0; left: 0;
+      width: 44px; height: 44px; border-radius: 50%; background: var(--forest); color: #fff;
+      display: grid; place-items: center; font-family: "Fraunces", serif; font-size: 1.2rem;
+    }
+    .steps li::after { content: ""; position: absolute; top: 22px; left: 56px; right: -10px; height: 1px; background: var(--line); }
+    .steps li:last-child::after { display: none; }
 
     /* Praktisch */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-    .panel {
-      background: var(--paper); padding: 1.8rem 2rem;
-      border: 2.5px solid var(--ink); border-radius: var(--radius-hand);
-    }
-    .panel ul { margin: 0; padding-left: 1.2rem; }
-    .panel li { margin-bottom: .6rem; }
-    .panel li::marker { color: var(--terracotta); }
-
-    .blobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-top: 3rem; }
-    .blob { padding: 2.4rem 2.2rem; border: 2.5px solid var(--ink); }
-    .blob h3 { margin-bottom: .3rem; }
-    .blob p { margin: 0; }
-    .blob.b1 { background: var(--sage); border-radius: 58% 42% 55% 45% / 50% 45% 55% 50%; transform: rotate(-1deg); }
-    .blob.b2 { background: var(--blush); border-radius: 44% 56% 48% 52% / 55% 50% 50% 45%; transform: rotate(1.2deg); }
-    .blob.b3 { background: var(--sky); border-radius: 52% 48% 40% 60% / 48% 56% 44% 52%; transform: rotate(-.6deg); }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-bottom: 1.4rem; }
+    .option { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem; }
+    .option h3 { margin-bottom: .4rem; }
+    .option p { margin: 0; color: var(--muted); }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .info { padding: 1.8rem; border-radius: 20px; border-top: 4px solid var(--gold); background: var(--sage); }
+    .info p { margin: 0; color: #3d4e48; }
 
     /* Contact */
-    .contact {
-      background: var(--terracotta); color: #fff; text-align: center;
-      border-top: 2.5px solid var(--ink);
-    }
+    .contact { background: var(--forest-dark); color: #fff; text-align: center; }
     .contact h2 { color: #fff; }
-    .contact .wobble { color: #fff; }
-    .contact .btn { background: var(--paper); color: var(--ink); }
-    .contact p { max-width: 38rem; margin-inline: auto; }
+    .contact p { max-width: 38rem; margin-inline: auto; color: #cfdcd7; }
+    .contact .btn { margin-top: .8rem; }
 
-    footer { padding: 1.6rem 0; text-align: center; font-size: .95rem; color: var(--soft-ink); }
-    .top {
-      position: fixed; right: 1rem; bottom: 1rem; z-index: 30;
-      width: 48px; height: 48px; border-radius: 50%; background: var(--paper);
-      border: 2.5px solid var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--ink);
-      display: none; align-items: center; justify-content: center;
+    footer { background: #0f2421; color: #9fb2ab; padding: 1.6rem 0; font-size: .92rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+    footer a { color: #cfdcd7; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .video-layout, .options { grid-template-columns: 1fr; }
+      .portrait { max-width: 380px; margin: 0 18px 18px 0; }
+      .help-grid, .info-grid { grid-template-columns: 1fr 1fr; }
+      .facts ul { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 2rem 1.4rem; }
+      .steps li::after { display: none; }
     }
-    .top.show { display: flex; }
-
-    :focus-visible { outline: 3px dashed var(--terracotta); outline-offset: 3px; }
-
-    @media (max-width: 820px) {
-      .hero-grid, .about-grid, .two-col { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-photo { max-width: 340px; margin-inline: auto; order: -1; }
-      .menu-toggle { display: inline-block; }
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
       .menu {
-        display: none; position: absolute; left: 0; right: 0; top: 100%;
-        flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem;
-        background: var(--paper); border-bottom: 2.5px solid var(--ink);
+        display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+        gap: 0; background: var(--cream); padding: .5rem 1.25rem 1.2rem; border-bottom: 1px solid var(--line);
       }
       .menu.open { display: flex; }
-      .menu a { display: block; padding: .5rem 0; font-size: 1.8rem; }
+      .menu li { border-bottom: 1px solid var(--line); }
+      .menu li:last-child { border: 0; padding-top: 1rem; }
+      .menu a:not(.btn) { display: block; padding: .9rem 0; border: 0; }
+      .menu .btn { display: block; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .help-grid, .info-grid, .steps { grid-template-columns: 1fr; }
+      .portrait-tag { left: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -208,33 +213,20 @@
 </head>
 <body>
 
-  <!-- Handgetekende symbolen -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="wobble" viewBox="0 0 240 14">
-        <path d="M3 8 C 25 2, 42 12, 68 7 S 108 3, 132 8 S 178 12, 202 6 S 230 5, 237 8"
-              fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="tick" viewBox="0 0 36 30">
-        <path d="M4 16 C 8 19, 11 23, 14 26 C 18 16, 25 8, 33 3"
-              fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-    </defs>
-  </svg>
-
   <a class="skip" href="#content">Ga naar de inhoud</a>
 
   <header class="site-header">
     <div class="wrap nav">
       <a class="logo" href="#top" aria-label="The work met Saskia, naar boven">
-        <img src="https://theworkmetsaskia.nl/wp-content/uploads/2026/11/cropped-logo_Theworkmetsaskia-250x141.png" alt="The work met Saskia" width="100" height="56">
+        <img src="https://theworkmetsaskia.nl/wp-content/uploads/2026/11/cropped-logo_Theworkmetsaskia-250x141.png" alt="The work met Saskia" width="86" height="48">
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
       <ul class="menu" id="menu">
         <li><a href="#thework">The work</a></li>
         <li><a href="#oversaskia">Over Saskia</a></li>
         <li><a href="#praktisch">Praktisch</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-primary btn-sm" href="mailto:contact@theworkmetsaskia.nl">Plan een oefensessie</a></li>
       </ul>
     </div>
   </header>
@@ -245,45 +237,79 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
+          <span class="eyebrow">Gratis oefensessie · 60 minuten</span>
           <h1>Een uur om met een open blik naar je eigen gedachten te kijken</h1>
-          <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
           <p class="lead">Ben je nieuwsgierig naar wat jouw gedachten met je doen? En wil je ontdekken hoeveel ruimte er kan ontstaan wanneer je stressvolle gedachten eens écht onderzoekt?</p>
-          <a class="btn" href="mailto:contact@theworkmetsaskia.nl">Plan een gratis oefensessie</a>
-        </div>
-        <div class="hero-photo">
-          <div class="photo-frame">
-            <img src="https://theworkmetsaskia.nl/wp-content/uploads/2026/11/foto_saskia.jpg" alt="Saskia" width="600" height="600">
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:contact@theworkmetsaskia.nl">Plan een gratis oefensessie</a>
+            <a class="btn btn-ghost" href="#thework">Bekijk hoe het werkt</a>
           </div>
+        </div>
+        <div class="portrait">
+          <img src="https://theworkmetsaskia.nl/wp-content/uploads/2026/11/foto_saskia.jpg" alt="Saskia" width="600" height="750">
+          <div class="portrait-tag"><strong>The Work</strong>van Byron Katie</div>
         </div>
       </div>
     </section>
 
-    <!-- Nieuw: Waar kan The Work mee helpen -->
-    <section class="help" id="help">
+    <!-- Feiten -->
+    <div class="facts">
       <div class="wrap">
-        <div class="help-intro">
-          <h2>Waar kan The Work je mee helpen?</h2>
-          <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
-          <p>Veel van wat ons dwarszit, begint met een gedachte die we voor waar aannemen. Door die gedachte te onderzoeken, kan er rust en ruimte ontstaan, bijvoorbeeld om:</p>
-        </div>
-        <ul class="help-list">
-          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Stressvolle gedachten te verminderen</span></li>
-          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Beter te slapen, omdat je minder ligt te piekeren</span></li>
-          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Minder te malen over wat er is gezegd of gebeurd</span></li>
-          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Rustiger te blijven in lastige gesprekken en relaties</span></li>
-          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Milder te zijn voor jezelf</span></li>
-          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Helderder te kijken naar keuzes die je wilt maken</span></li>
+        <ul>
+          <li><strong>60 min</strong>persoonlijke sessie</li>
+          <li><strong>Gratis</strong>voorlopig geen kosten</li>
+          <li><strong>Online of thuis</strong>jij kiest hoe we afspreken</li>
+          <li><strong>Vertrouwelijk</strong>jij bepaalt wat je deelt</li>
         </ul>
-        <p class="small-note">Wat het jou oplevert is persoonlijk en verschilt per sessie. The Work is geen therapie.</p>
+      </div>
+    </div>
+
+    <!-- Waar kan The Work je mee helpen -->
+    <section id="help">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Waar het je mee kan helpen</span>
+          <h2>Waar kan The Work je mee helpen?</h2>
+          <p>Veel van wat ons dwarszit, begint met een gedachte die we voor waar aannemen. Door die gedachte te onderzoeken, kan er rust en ruimte ontstaan.</p>
+        </div>
+        <div class="help-grid">
+          <article class="help-card">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9H7z"/></svg></div>
+            <h3>Stressvolle gedachten verminderen</h3>
+          </article>
+          <article class="help-card">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></div>
+            <h3>Beter slapen, omdat je minder ligt te piekeren</h3>
+          </article>
+          <article class="help-card">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg></div>
+            <h3>Minder malen over wat er is gezegd of gebeurd</h3>
+          </article>
+          <article class="help-card">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Rustiger blijven in lastige gesprekken en relaties</h3>
+          </article>
+          <article class="help-card">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+            <h3>Milder zijn voor jezelf</h3>
+          </article>
+          <article class="help-card">
+            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></div>
+            <h3>Helderder kijken naar keuzes die je wilt maken</h3>
+          </article>
+        </div>
+        <p class="note">Wat het jou oplevert is persoonlijk en verschilt per sessie. The Work is geen therapie.</p>
       </div>
     </section>
 
     <!-- Hoe werkt de work -->
-    <section id="thework">
-      <div class="wrap">
-        <h2>Hoe werkt de work?</h2>
-        <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
-        <p>Wil je eerst zien hoe The Work werkt? Bekijk dan hieronder een voorbeeldsessie van Byron Katie.</p>
+    <section class="video-section" id="thework">
+      <div class="wrap video-layout">
+        <div>
+          <span class="eyebrow">The Work</span>
+          <h2>Hoe werkt de work?</h2>
+          <p>Wil je eerst zien hoe The Work werkt? Bekijk dan hiernaast een voorbeeldsessie van Byron Katie.</p>
+        </div>
         <div class="video">
           <iframe src="https://www.youtube-nocookie.com/embed/CsqMKYi9yp8?start=41" title="Voorbeeldsessie van Byron Katie" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
@@ -291,55 +317,64 @@
     </section>
 
     <!-- Over Saskia -->
-    <section id="oversaskia" style="background: var(--sand); border-block: 2.5px solid var(--ink);">
+    <section id="oversaskia">
       <div class="wrap about-grid">
         <div>
+          <span class="eyebrow">Kennismaking</span>
           <h2>Over Saskia</h2>
-          <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
           <p>Ik ben Saskia en ik ben al jarenlang bezig met het ontdekken van mijn eigen onbewuste patronen, overtuigingen en beperkende gedachten.</p>
           <p>The Work van Byron Katie is daarin een methode waar ik ontzettend enthousiast over ben. Daarom bied ik deze oefensessie gratis aan.</p>
         </div>
-        <blockquote>
-          “The Work verandert niet de wereld om je heen, maar verandert je relatie met je eigen denken. En daardoor verandert alles wat je ervaart.”
+        <blockquote class="quote">
+          <span>The Work verandert niet de wereld om je heen, maar verandert je relatie met je eigen denken. En daardoor verandert alles wat je ervaart.”</span>
         </blockquote>
+      </div>
+    </section>
+
+    <!-- Wat kun je verwachten -->
+    <section class="steps-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">De sessie</span>
+          <h2>Wat kun je verwachten?</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Een persoonlijke oefensessie</h3><p>Een gesprek van 60 minuten, helemaal gericht op jou.</p></li>
+          <li><h3>Eén gedachte onderzoeken</h3><p>Samen kijken we naar één gedachte die jou bezighoudt.</p></li>
+          <li><h3>De vier vragen</h3><p>Begeleiding bij de vier vragen van The Work van Byron Katie.</p></li>
+          <li><h3>De omkeringen</h3><p>Samen omkeringen onderzoeken en kijken welke inzichten ontstaan.</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- Praktisch -->
     <section id="praktisch">
       <div class="wrap">
-        <div class="two-col">
-          <div class="panel">
-            <h2>Wat kun je verwachten?</h2>
-            <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
-            <ul>
-              <li>Een persoonlijke oefensessie van 60 minuten</li>
-              <li>Samen één gedachte onderzoeken die jou bezighoudt</li>
-              <li>Begeleiding bij de vier vragen van The Work van Byron Katie</li>
-              <li>Samen omkeringen onderzoeken en kijken welke inzichten ontstaan</li>
-            </ul>
+        <div class="section-head">
+          <span class="eyebrow">Praktisch</span>
+          <h2>Hoe spreken we af?</h2>
+          <p>Je kunt kiezen voor:</p>
+        </div>
+        <div class="options">
+          <div class="option">
+            <h3>Online</h3>
+            <p>Via Zoom of videobellen, vanaf een plek waar jij je prettig voelt.</p>
           </div>
-          <div class="panel">
-            <h2>Hoe spreken we af?</h2>
-            <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
-            <p>Je kunt kiezen voor:</p>
-            <ul>
-              <li>Online via Zoom of videobellen</li>
-              <li>Woon je in de buurt en kennen we elkaar al? Dan kunnen we eventueel bij mij thuis afspreken.</li>
-            </ul>
+          <div class="option">
+            <h3>Bij mij thuis</h3>
+            <p>Woon je in de buurt en kennen we elkaar al? Dan kunnen we eventueel bij mij thuis afspreken.</p>
           </div>
         </div>
-
-        <div class="blobs">
-          <div class="blob b1">
+        <div class="info-grid">
+          <div class="info">
             <h3>Vertrouwelijk</h3>
             <p>Alles wat we tijdens de sessie bespreken, blijft tussen ons. En jij bepaalt zelf wat je wel of niet wilt delen.</p>
           </div>
-          <div class="blob b2">
+          <div class="info">
             <h3>Geen therapie</h3>
             <p>The Work met Saskia is bedoeld voor alledaagse situaties en gedachten, niet als vervanging van therapie of professionele psychologische begeleiding.</p>
           </div>
-          <div class="blob b3">
+          <div class="info">
             <h3>Meer dan één sessie?</h3>
             <p>Zeker! Je bent van harte welkom om vaker te komen oefenen. Voorlopig zijn de sessies gratis. Mogelijk ga ik daar in de toekomst een kleine vergoeding voor vragen.</p>
           </div>
@@ -348,19 +383,23 @@
     </section>
 
     <!-- Contact -->
-    <section class="contact center" id="contact">
+    <section class="contact" id="contact">
       <div class="wrap">
+        <span class="eyebrow" style="color:#e3b57c">Contact</span>
         <h2>Zin om The Work zelf te ervaren?</h2>
-        <svg class="wobble" aria-hidden="true"><use href="#wobble"/></svg>
         <p>Het lijkt me ontzettend leuk om samen met jou te oefenen! Jij maakt kennis met The Work en ik doe meer ervaring op met het begeleiden ervan. Zo helpen we elkaar. 😊</p>
         <p>Ben je nieuwsgierig geworden? Stuur me gerust een berichtje. Dan kijken we samen of een gratis oefensessie iets voor jou is.</p>
-        <a class="btn" href="mailto:contact@theworkmetsaskia.nl">Ik stuur Saskia een berichtje</a>
+        <a class="btn btn-light" href="mailto:contact@theworkmetsaskia.nl">Ik stuur Saskia een berichtje</a>
       </div>
     </section>
   </main>
 
-  <footer>Copyright © 2026 The work met Saskia</footer>
-  <button class="top" id="toTop" aria-label="Terug naar boven">↑</button>
+  <footer>
+    <div class="wrap">
+      <span>Copyright © 2026 The work met Saskia</span>
+      <a href="mailto:contact@theworkmetsaskia.nl">contact@theworkmetsaskia.nl</a>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -375,13 +414,6 @@
           menu.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
         }
-      });
-      var top = document.getElementById('toTop');
-      window.addEventListener('scroll', function () {
-        top.classList.toggle('show', window.scrollY > 600);
-      });
-      top.addEventListener('click', function () {
-        window.scrollTo({ top: 0 });
       });
     })();
   </script>
